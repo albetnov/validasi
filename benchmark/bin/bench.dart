@@ -1,4 +1,4 @@
-import '../lib/runner.dart';
+import 'package:validasi_benchmark/runner.dart';
 import '../benchmarks/string_benchmark.dart';
 import '../benchmarks/number_benchmark.dart';
 import '../benchmarks/string_transform_benchmark.dart';

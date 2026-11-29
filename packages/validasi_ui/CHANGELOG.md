@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1
+
+### Fixed
+
+- Ignore repeated async submit calls while validation or submission is in progress.
+- Keep async validation safe when fields are registered or unregistered during validation.
+
 ## 1.0.0
 
 - Promote `1.0.0-rc.3` to stable. No API changes.

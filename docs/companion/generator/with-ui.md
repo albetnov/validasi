@@ -7,7 +7,7 @@ annotations → generated code → form widgets.
 ## Dependencies
 
 ```bash
-flutter pub add validasi validasi_ui validasi_annotation
+flutter pub add material_ui validasi validasi_ui validasi_annotation
 flutter pub add dev:build_runner dev:validasi_gen
 ```
 
@@ -102,7 +102,7 @@ class _UserSchema extends ValidasiSchema<User> {
 ## Flutter form
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:validasi_ui/validasi_ui.dart';
 import 'user.dart';
 

@@ -24,7 +24,7 @@ Headless form management for Flutter, built on top of [`validasi`](https://pub.d
 can consume directly — no hand-written field plumbing.
 
 ```bash
-flutter pub add validasi validasi_ui validasi_annotation
+flutter pub add material_ui validasi validasi_ui validasi_annotation
 flutter pub add dev:validasi_gen dev:build_runner
 ```
 
@@ -86,7 +86,7 @@ Generic type arguments (`<T>`, `<T, V>`) are **inferred** from the field or sche
 
 ```dart
 // main.dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:validasi_ui/validasi_ui.dart';
 import 'user.dart';
 
@@ -319,7 +319,7 @@ For external/imperative control. Lives on `ValidasiForm.of<T>(context)`. Methods
 | Member | Description |
 |---|---|
 | `isSubmitted` | `true` once the user has attempted submit |
-| `isLoading` | Async-submit flag (you drive it) |
+| `isLoading` | True while `submitAsync` validates and runs its callback |
 | `isDirty` / `isPristine` | Any field dirty? |
 | `isTouched` | Any field touched? |
 | `fieldErrors` | `List<FieldErrors>` snapshot of every field's errors |
@@ -334,7 +334,7 @@ For external/imperative control. Lives on `ValidasiForm.of<T>(context)`. Methods
 | `isFieldDirty<V>(field)` / `isFieldTouched<V>(field)` | Per-field state |
 | `markSubmitted()` | Set `isSubmitted = true` |
 | `submit(onSubmit)` | Returns a `VoidCallback` that runs sync `validate()`, then calls `onSubmit(schema.allocate(this))` |
-| `submitAsync(onSubmit)` | Async counterpart — returns a `Future<void> Function()` that runs `validateAsync()` first |
+| `submitAsync(onSubmit)` | Async counterpart — returns a `Future<void> Function()` that validates then submits; repeated calls while pending are ignored |
 | `validateAsync()` / `validateFieldAsync<V>(field)` | Async counterparts of `validate()`/`validateField()` — await any async rules |
 | `reset()` | Restore initial values, clear all errors + touched + submitted |
 | `isValid` | `true` if every field has no errors |

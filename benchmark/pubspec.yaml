@@ -6,8 +6,7 @@ environment:
 
 dependencies:
   # validasi: 1.0.0-dev.1
+  benchmark_harness: ^2.4.0
   validasi:
     path: ../packages/validasi
 
-dev_dependencies:
-  benchmark_harness: ^2.4.0

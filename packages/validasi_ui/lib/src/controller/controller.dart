@@ -42,6 +42,7 @@ class ValidasiFormController<T> extends ChangeNotifier
   final _fieldsByName = <String, ValidasiField<T, dynamic>>{};
   final _formSignals = ValidasiFormSignals();
   bool _isBatching = false;
+  bool _isSubmittingAsync = false;
 
   final _trackedFields = <ValidasiField<T, dynamic>>{};
   final _presentThisFrame = <ValidasiField<T, dynamic>>{};
@@ -198,11 +199,21 @@ class ValidasiFormController<T> extends ChangeNotifier
   Future<void> Function() submitAsync(void Function(T) onSubmit) {
     _throwIfDisposed();
     return () async {
-      if (!await validateAsync()) {
-        markSubmitted();
-        return;
+      if (_isSubmittingAsync) return;
+      _isSubmittingAsync = true;
+      _formSignals.isLoading = true;
+      notifyListeners();
+      try {
+        if (!await validateAsync()) {
+          markSubmitted();
+          return;
+        }
+        onSubmit(schema.allocate(this));
+      } finally {
+        _isSubmittingAsync = false;
+        _formSignals.isLoading = false;
+        notifyListeners();
       }
-      onSubmit(schema.allocate(this));
     };
   }
 
@@ -585,10 +596,12 @@ class ValidasiFormController<T> extends ChangeNotifier
       notifyListeners();
       return result.isValid;
     }
-    for (final entry in _fields.entries) {
+    for (final entry in _fields.entries.toList()) {
       if (entry.value.disabled) continue;
       final result = await entry.key.validateAsync(getValue(entry.key));
-      _applyErrors(entry.key, result.errors);
+      if (_fields.containsKey(entry.key)) {
+        _applyErrors(entry.key, result.errors);
+      }
     }
     syncFieldErrors();
     notifyListeners();
