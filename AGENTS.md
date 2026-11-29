@@ -316,7 +316,7 @@ import 'src/rules/string/min_length.dart' as string_min_len;
 import 'src/rules/iterable/min_length.dart' as iterable_min_len;
 ```
 
-> **Important:** AI agents must **never** increment package versions or update CHANGELOG files. Version bumps and changelog updates are done manually by maintainers to avoid confusion and ensure proper release coordination.
+> **Important:** AI agents must not increment package versions or update CHANGELOG files unless explicitly asked to do so. When asked, follow the version bump steps below and keep all affected package constraints and changelogs coordinated.
 
 ## Version Bumping Rules
 
