@@ -47,8 +47,10 @@ dart run build_runner build --delete-conflicting-outputs
 
 ## 3. Form widget
 
+Install the Material widgets used by this example with `flutter pub add material_ui`.
+
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:validasi_ui/validasi_ui.dart';
 import 'models/user.dart';
 
