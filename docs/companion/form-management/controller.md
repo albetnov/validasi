@@ -19,7 +19,7 @@ final controller = ValidasiFormController(schema: UserFields.schema);
 | Getter | Type | Description |
 |--------|------|-------------|
 | `isSubmitted` | `bool` | True after first submit attempt |
-| `isLoading` | `bool` | Async validation in progress |
+| `isLoading` | `bool` | True during `submitAsync()` validation and submission |
 | `isDirty` | `bool` | Any field has changed from initial |
 | `isPristine` | `bool` | No field has changed |
 | `isTouched` | `bool` | Any field has been interacted with |
@@ -93,6 +93,9 @@ Future<void> Function() onTap = controller.submitAsync((user) async {
   if (context.mounted) Navigator.pop(context);
 });
 ```
+
+`submitAsync()` manages `isLoading` from the start of validation until the submit
+callback finishes. Calls made while it is already running are ignored.
 
 ## Reset & initial values
 

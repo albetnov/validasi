@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:validasi/validasi.dart';
@@ -45,6 +47,26 @@ class _EmailField extends ValidasiField<_Model, String> {
       );
     }
     return ValidasiResult.success(v);
+  }
+}
+
+class _DelayedNameField extends ValidasiField<_Model, String> {
+  const _DelayedNameField(this.started, this.finish);
+  final Completer<void> started;
+  final Completer<void> finish;
+
+  @override
+  String get name => 'delayedName';
+  @override
+  String? extract(_Model owner) => owner.name;
+  @override
+  ValidasiResult<String> validate(String? value) =>
+      ValidasiResult.success(value);
+  @override
+  Future<ValidasiResult<String>> validateAsync(String? value) async {
+    started.complete();
+    await finish.future;
+    return ValidasiResult.success(value);
   }
 }
 
@@ -356,6 +378,49 @@ void main() {
     test('D18: isLoading defaults to false', () {
       final controller = ValidasiFormController<_Model>(schema: _schema);
       expect(controller.isLoading, isFalse);
+    });
+
+    test('async submit ignores repeated calls until submit finishes', () async {
+      final validationStarted = Completer<void>();
+      final finishValidation = Completer<void>();
+      var submissions = 0;
+      final controller = ValidasiFormController<_Model>(
+        schema: _schema,
+        formValidator: (_) async {
+          validationStarted.complete();
+          await finishValidation.future;
+          return ValidasiResult.success(const _Model());
+        },
+      );
+      final submit = controller.submitAsync((_) => submissions++);
+
+      final first = submit();
+      await validationStarted.future;
+      expect(controller.isLoading, isTrue);
+      await submit();
+      expect(submissions, 0);
+
+      finishValidation.complete();
+      await first;
+      expect(submissions, 1);
+      expect(controller.isLoading, isFalse);
+    });
+
+    test('validateAsync tolerates field registration changes during await',
+        () async {
+      final started = Completer<void>();
+      final finish = Completer<void>();
+      final controller = ValidasiFormController<_Model>(schema: _schema);
+      final delayedField = _DelayedNameField(started, finish);
+      controller.register(delayedField, initialValue: 'Alice');
+
+      final validation = controller.validateAsync();
+      await started.future;
+      controller.unregister(delayedField);
+      controller.register(const _EmailField(), initialValue: 'a@example.com');
+      finish.complete();
+
+      expect(await validation, isTrue);
     });
   });
 }
