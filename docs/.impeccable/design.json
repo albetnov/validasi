@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-16T15:59:26Z",
+  "title": "Design System: Validasi",
+  "extensions": {
+    "colorMeta": {
+      "docs-light-brand": {
+        "role": "primary",
+        "displayName": "Documentation light blue",
+        "canonical": "#1453bd"
+      },
+      "docs-dark-brand": {
+        "role": "primary",
+        "displayName": "Documentation dark blue",
+        "canonical": "#a9d8ff"
+      },
+      "docs-light-background": {
+        "role": "neutral",
+        "displayName": "Light documentation ground",
+        "canonical": "#f2f9ff"
+      },
+      "docs-dark-background": {
+        "role": "neutral",
+        "displayName": "Dark documentation ground",
+        "canonical": "#0b214b"
+      },
+      "atlas-blue": {
+        "role": "primary",
+        "displayName": "Atlas blue",
+        "canonical": "#1453bd"
+      },
+      "atlas-pale": {
+        "role": "neutral",
+        "displayName": "Atlas pale",
+        "canonical": "#d8efff"
+      },
+      "atlas-ink": {
+        "role": "neutral",
+        "displayName": "Atlas ink",
+        "canonical": "#123471"
+      }
+    },
+    "typographyMeta": {
+      "docs-body": {
+        "displayName": "Documentation body",
+        "purpose": "Guide prose and interface."
+      },
+      "atlas-display": {
+        "displayName": "Atlas display",
+        "purpose": "Landing hero heading."
+      },
+      "atlas-code": {
+        "displayName": "Atlas code",
+        "purpose": "Landing schema and technical details."
+      }
+    },
+    "motion": [
+      {
+        "name": "docs-reduced-motion",
+        "value": "0.01ms",
+        "purpose": "Shortens documentation transitions and animations under reduced motion."
+      },
+      {
+        "name": "atlas-interactive",
+        "value": "0.2s ease",
+        "purpose": "Landing button and selected-code transitions; disabled for reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "atlas-stack",
+        "value": "800px"
+      },
+      {
+        "name": "atlas-narrow",
+        "value": "420px"
+      },
+      {
+        "name": "docs-small",
+        "value": "768px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Documentation primary button",
+      "kind": "button",
+      "refersTo": "docs-button-primary",
+      "description": "Theme-aware VitePress brand action with a flat hover state.",
+      "html": "<button class=\"ds-docs-button\">Get Started</button>",
+      "css": ".ds-docs-button{border:1px solid transparent;border-radius:20px;padding:0 20px;font:600 14px/38px Manrope,sans-serif;color:#fff;background:#1453bd;cursor:pointer}.ds-docs-button:hover{background:#103f91}.ds-docs-button:focus-visible{outline:3px solid #ce8c16;outline-offset:3px}"
+    },
+    {
+      "name": "Atlas primary button",
+      "kind": "button",
+      "refersTo": "atlas-button-primary",
+      "description": "Landing guide action.",
+      "html": "<button class=\"ds-atlas-button\">Start the guide <span aria-hidden=\"true\">↗</span></button>",
+      "css": ".ds-atlas-button{display:inline-flex;align-items:center;justify-content:space-between;gap:44px;padding:17px 23px;border:0;border-radius:100px;font:800 15px Manrope,sans-serif;background:#1453bd;color:#fff;cursor:pointer;transition:transform .2s ease,background-color .2s ease}.ds-atlas-button span{font-size:21px}.ds-atlas-button:hover{transform:translateY(-3px);background:#103f91}.ds-atlas-button:focus-visible{outline:3px solid #ffce6c;outline-offset:4px}@media(prefers-reduced-motion:reduce){.ds-atlas-button{transition:none}}"
+    },
+    {
+      "name": "Atlas annotation",
+      "kind": "button",
+      "description": "Selectable explanation associated with a code highlight.",
+      "html": "<button class=\"ds-atlas-step\" aria-pressed=\"true\"><span class=\"ds-marker\">1</span><span><strong>Choose a schema</strong><small>Start with the type of data you want to validate.</small></span><span aria-hidden=\"true\">↗</span></button>",
+      "css": ".ds-atlas-step{width:100%;display:grid;grid-template-columns:32px 1fr 20px;gap:13px;text-align:left;color:#dbeeff;background:#1453bd;border:0;border-bottom:1px solid #719be0;padding:17px;font-family:Manrope,sans-serif;cursor:pointer}.ds-atlas-step strong,.ds-atlas-step small{display:block}.ds-atlas-step strong{font-size:16px;color:white}.ds-atlas-step small{font-size:12px;line-height:1.5;margin-top:4px}.ds-marker{width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:#b9e7ff;color:#123471;font-size:11px}.ds-atlas-step:hover strong{text-decoration:underline;text-underline-offset:4px}.ds-atlas-step:focus-visible{outline:3px solid #ffce6c;outline-offset:4px}"
+    },
+    {
+      "name": "Atlas capability card",
+      "kind": "card",
+      "description": "Deep blue capability panel with rule chips.",
+      "html": "<article class=\"ds-capability\"><h3>Small rules.<br>Big picture.</h3><p>Bring built-in and custom rules together in a schema that fits your data.</p><span class=\"ds-chip\">required</span> + <span class=\"ds-chip\">email</span></article>",
+      "css": ".ds-capability{border-radius:16px;padding:38px;background:#0d367e;color:#fff;font-family:Manrope,sans-serif}.ds-capability h3{font-size:32px;line-height:1.15;letter-spacing:-.035em;margin:0 0 14px}.ds-capability p{line-height:1.65;margin:0 0 36px}.ds-chip{display:inline-block;border:1px solid #98c9fc;border-radius:100px;padding:10px 16px;font:13px Roboto Mono,monospace}"
+    },
+    {
+      "name": "Documentation inline code",
+      "kind": "custom",
+      "refersTo": "inline-code",
+      "description": "Inline code within guide prose.",
+      "html": "<code class=\"ds-inline-code\">Validasi.string()</code>",
+      "css": ".ds-inline-code{background:rgba(20,83,189,.1);color:#1453bd;border-radius:4px;padding:3px 6px;font:0.9em Roboto Mono,monospace}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Schema Atlas",
+    "overview": "Schema Atlas brings a shared blue identity and practical code to the VitePress reading workspace and the landing page. Documentation has light and dark themes, opaque navigation, and crisp dividers; the landing uses a pale ground, saturated diagram field, and generous spacing.",
+    "keyCharacteristics": [
+      "Shared blue identity across light and dark documentation and landing",
+      "Readable practical code",
+      "Flat surfaces, responsive layouts, and clear interactive states"
+    ],
+    "dos": [
+      "Do preserve documentation light and dark surfaces.",
+      "Do keep examples readable and distinct.",
+      "Do preserve visible focus and reduced-motion behavior across both surfaces.",
+      "Do use the shared Manrope and Roboto Mono pairing."
+    ],
+    "donts": [
+      "Don't replace familiar documentation navigation without a specific reason.",
+      "Don't disconnect schema annotations from their code highlights."
+    ]
+  }
+}
