@@ -16,7 +16,6 @@
 | `validasi_annotation` | Annotations and core contracts (`ValidasiKey`, `@ValidateClass`) |
 | `validasi_gen` | Code generator for compile-time validation |
 | `validasi_ui` | Headless form management for Flutter |
-| `validasi_mcp` | MCP integration |
 
 ## Commands
 
@@ -39,9 +38,6 @@ dart run melos run test:gen
 
 # Run tests for validasi_ui package only (Flutter)
 dart run melos run test:ui
-
-# Run tests for validasi_mcp package only
-dart run melos run test:mcp
 
 # Analyze all packages
 dart run melos run analyze
@@ -79,25 +75,6 @@ cd packages/validasi_ui && flutter analyze
 ```
 
 **Do not commit `packages/validasi_ui/roadmap.md`** — this file is untracked and should remain so. It documents internal planning and is not part of the published package.
-
-**When docs change (`docs/` directory):**
-
-The MCP server fetches docs from production (`https://albetnov.github.io/validasi`).
-MCP e2e tests verify response **structure** (shape, types, known sections)
-rather than pinning exact content, so they don't break on routine doc edits.
-
-After any docs change, simply run:
-
-```bash
-dart run melos run test:mcp
-```
-
-If you need to test against a local VitePress dev server, set the
-`LOCAL_DOCS` environment variable:
-
-```bash
-LOCAL_DOCS=http://localhost:4173/validasi dart run melos run test:mcp
-```
 
 ## Architecture
 
